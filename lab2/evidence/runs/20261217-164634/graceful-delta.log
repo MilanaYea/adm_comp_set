@@ -1,0 +1,263 @@
+pg2-1 | 2026-12-17 13:46:01,035 INFO: Using default value thread_stack_size = 524288
+pg2-1 | 2026-12-17 13:46:01,057 INFO: Patroni global thread_pool_size = 5
+pg2-1 | 2026-12-17 13:46:01,083 INFO: Connecting to zoo(172.20.0.4):2181, use_ssl: False
+pg2-1 | 2026-12-17 13:46:01,115 INFO: Zookeeper connection established, state: CONNECTED
+pg2-1 | 2026-12-17 13:46:01,180 INFO: No PostgreSQL configuration items changed, nothing to reload.
+pg2-1 | 2026-12-17 13:46:01,185 INFO: REST API thread_pool_size = 5
+pg2-1 | 2026-12-17 13:46:01,222 WARNING: Postgresql is not running.
+pg2-1 | 2026-12-17 13:46:01,222 INFO: Lock owner: pg1; I am pg2
+pg2-1 | 2026-12-17 13:46:01,224 INFO: pg_controldata:
+pg2-1 |   pg_control version number: 1300
+pg2-1 |   Catalog version number: 202209061
+pg2-1 |   Database system identifier: 7718021993371594794
+pg2-1 |   Database cluster state: shut down in recovery
+pg2-1 |   pg_control last modified: Thu Dec 17 13:45:58 2026
+pg2-1 |   Latest checkpoint location: 0/30329B0
+pg2-1 |   Latest checkpoint's REDO location: 0/3032978
+pg2-1 |   Latest checkpoint's REDO WAL file: 000000050000000000000003
+pg2-1 |   Latest checkpoint's TimeLineID: 5
+pg2-1 |   Latest checkpoint's PrevTimeLineID: 5
+pg2-1 |   Latest checkpoint's full_page_writes: on
+pg2-1 |   Latest checkpoint's NextXID: 0:730
+pg2-1 |   Latest checkpoint's NextOID: 24576
+pg2-1 |   Latest checkpoint's NextMultiXactId: 1
+pg2-1 |   Latest checkpoint's NextMultiOffset: 0
+pg2-1 |   Latest checkpoint's oldestXID: 717
+pg2-1 |   Latest checkpoint's oldestXID's DB: 1
+pg2-1 |   Latest checkpoint's oldestActiveXID: 730
+pg2-1 |   Latest checkpoint's oldestMultiXid: 1
+pg2-1 |   Latest checkpoint's oldestMulti's DB: 1
+pg2-1 |   Latest checkpoint's oldestCommitTsXid: 0
+pg2-1 |   Latest checkpoint's newestCommitTsXid: 0
+pg2-1 |   Time of latest checkpoint: Thu Dec 17 14:33:02 2026
+pg2-1 |   Fake LSN counter for unlogged rels: 0/3E8
+pg2-1 |   Minimum recovery ending location: 0/3032A60
+pg2-1 |   Min recovery ending loc's timeline: 5
+pg2-1 |   Backup start location: 0/0
+pg2-1 |   Backup end location: 0/0
+pg2-1 |   End-of-backup record required: no
+pg2-1 |   wal_level setting: replica
+pg2-1 |   wal_log_hints setting: on
+pg2-1 |   max_connections setting: 100
+pg2-1 |   max_worker_processes setting: 8
+pg2-1 |   max_wal_senders setting: 10
+pg2-1 |   max_prepared_xacts setting: 0
+pg2-1 |   max_locks_per_xact setting: 64
+pg2-1 |   track_commit_timestamp setting: off
+pg2-1 |   Maximum data alignment: 8
+pg2-1 |   Database block size: 8192
+pg2-1 |   Blocks per segment of large relation: 131072
+pg2-1 |   WAL block size: 8192
+pg2-1 |   Bytes per WAL segment: 16777216
+pg2-1 |   Maximum length of identifiers: 64
+pg2-1 |   Maximum columns in an index: 32
+pg2-1 |   Maximum size of a TOAST chunk: 1996
+pg2-1 |   Size of a large-object chunk: 2048
+pg2-1 |   Date/time type storage: 64-bit integers
+pg2-1 |   Float8 argument passing: by value
+pg2-1 |   Data page checksum version: 1
+pg2-1 |   Mock authentication nonce: 690f15a33777564f6bdfd6af7a0a17b410d7a935c1293bdf6d7a7eba17cc938a
+pg2-1 | 
+pg2-1 | 2026-12-17 13:46:01,250 INFO: Lock owner: pg1; I am pg2
+pg2-1 | 2026-12-17 13:46:01,253 INFO: Local timeline=5 lsn=0/3032A60
+pg2-1 | 2026-12-17 13:46:01,255 ERROR: Exception when working with leader
+pg2-1 | Traceback (most recent call last):
+pg2-1 |   File "/opt/patroni-venv/lib/python3.11/site-packages/patroni/postgresql/rewind.py", line 83, in check_leader_is_not_in_recovery
+pg2-1 |     with get_connection_cursor(connect_timeout=3, options='-c statement_timeout=2000', **conn_kwargs) as cur:
+pg2-1 |   File "/usr/lib/python3.11/contextlib.py", line 137, in __enter__
+pg2-1 |     return next(self.gen)
+pg2-1 |            ^^^^^^^^^^^^^^
+pg2-1 |   File "/opt/patroni-venv/lib/python3.11/site-packages/patroni/postgresql/connection.py", line 158, in get_connection_cursor
+pg2-1 |     conn = psycopg.connect(**kwargs)
+pg2-1 |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+pg2-1 |   File "/opt/patroni-venv/lib/python3.11/site-packages/patroni/psycopg.py", line 150, in connect
+pg2-1 |     ret = _connect(*args, **kwargs)
+pg2-1 |           ^^^^^^^^^^^^^^^^^^^^^^^^^
+pg2-1 |   File "/opt/patroni-venv/lib/python3.11/site-packages/psycopg2/__init__.py", line 122, in connect
+pg2-1 |     conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+pg2-1 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pg2-1 | psycopg2.OperationalError: connection to server at "pg1" (172.20.0.2), port 5432 failed: Connection refused
+pg2-1 | 	Is the server running on that host and accepting TCP/IP connections?
+pg2-1 | 
+pg2-1 | 2026-12-17 13:46:01,257 INFO: Lock owner: pg1; I am pg2
+pg2-1 | 2026-12-17 13:46:01,258 WARNING: Recreating the member ZNode due to ownership mismatch
+pg2-1 | 2026-12-17 13:46:01,290 INFO: starting as a secondary
+pg2-1 | 2026-12-17 13:46:01,508 INFO: establishing a new patroni heartbeat connection to postgres
+pg2-1 | 2026-12-17 13:46:01,520 INFO: Lock owner: None; I am pg2
+pg2-1 | 2026-12-17 13:46:01,520 INFO: not healthy enough for leader race
+pg2-1 | 2026-12-17 13:46:01,532 INFO: restarting after failure in progress
+pg2-1 | 2026-12-17 13:46:01,730 INFO: postmaster pid=39
+pg2-1 | 2026-12-17 13:46:01.734 UTC [39] LOG:  starting PostgreSQL 15.17 (Debian 15.17-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+pg2-1 | 2026-12-17 13:46:01.734 UTC [39] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+pg2-1 | 2026-12-17 13:46:01.741 UTC [39] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+pg2-1 | 2026-12-17 13:46:01.750 UTC [43] LOG:  database system was shut down in recovery at 2026-12-17 13:45:58 UTC
+pg2-1 | 2026-12-17 13:46:01.751 UTC [44] FATAL:  the database system is starting up
+pg2-1 | localhost:5432 - rejecting connections
+pg2-1 | 2026-12-17 13:46:01.753 UTC [43] LOG:  entering standby mode
+pg2-1 | 2026-12-17 13:46:01.759 UTC [43] LOG:  redo starts at 0/3032978
+pg2-1 | 2026-12-17 13:46:01.759 UTC [43] LOG:  consistent recovery state reached at 0/3032A60
+pg2-1 | 2026-12-17 13:46:01.759 UTC [43] LOG:  invalid record length at 0/3032A60: wanted 24, got 0
+pg2-1 | 2026-12-17 13:46:01.759 UTC [39] LOG:  database system is ready to accept read-only connections
+pg2-1 | localhost:5432 - accepting connections
+pg2-1 | 2026-12-17 13:46:01.766 UTC [46] FATAL:  could not connect to the primary server: connection to server at "pg1" (172.20.0.2), port 5432 failed: Connection refused
+pg2-1 | 		Is the server running on that host and accepting TCP/IP connections?
+pg2-1 | 2026-12-17 13:46:01.773 UTC [48] FATAL:  could not connect to the primary server: connection to server at "pg1" (172.20.0.2), port 5432 failed: Connection refused
+pg2-1 | 		Is the server running on that host and accepting TCP/IP connections?
+pg2-1 | 2026-12-17 13:46:01.773 UTC [43] LOG:  waiting for WAL to become available at 0/3002000
+pg2-1 | 2026-12-17 13:46:01,796 INFO: Lock owner: pg1; I am pg2
+pg2-1 | 2026-12-17 13:46:01,797 INFO: establishing a new patroni heartbeat connection to postgres
+pg2-1 | 2026-12-17 13:46:01,822 INFO: Local timeline=5 lsn=0/3032A60
+pg2-1 | 2026-12-17 13:46:01,823 ERROR: Exception when working with leader
+pg2-1 | Traceback (most recent call last):
+pg2-1 |   File "/opt/patroni-venv/lib/python3.11/site-packages/patroni/postgresql/rewind.py", line 83, in check_leader_is_not_in_recovery
+pg2-1 |     with get_connection_cursor(connect_timeout=3, options='-c statement_timeout=2000', **conn_kwargs) as cur:
+pg2-1 |   File "/usr/lib/python3.11/contextlib.py", line 137, in __enter__
+pg2-1 |     return next(self.gen)
+pg2-1 |            ^^^^^^^^^^^^^^
+pg2-1 |   File "/opt/patroni-venv/lib/python3.11/site-packages/patroni/postgresql/connection.py", line 158, in get_connection_cursor
+pg2-1 |     conn = psycopg.connect(**kwargs)
+pg2-1 |            ^^^^^^^^^^^^^^^^^^^^^^^^^
+pg2-1 |   File "/opt/patroni-venv/lib/python3.11/site-packages/patroni/psycopg.py", line 150, in connect
+pg2-1 |     ret = _connect(*args, **kwargs)
+pg2-1 |           ^^^^^^^^^^^^^^^^^^^^^^^^^
+pg2-1 |   File "/opt/patroni-venv/lib/python3.11/site-packages/psycopg2/__init__.py", line 122, in connect
+pg2-1 |     conn = _connect(dsn, connection_factory=connection_factory, **kwasync)
+pg2-1 |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+pg2-1 | psycopg2.OperationalError: connection to server at "pg1" (172.20.0.2), port 5432 failed: Connection refused
+pg2-1 | 	Is the server running on that host and accepting TCP/IP connections?
+pg2-1 | 
+pg2-1 | 2026-12-17 13:46:01,850 INFO: no action. I am (pg2), a secondary, and following a leader (pg1)
+pg2-1 | 2026-12-17 13:46:02,055 INFO: establishing a new patroni restapi connection to postgres
+pg2-1 | 2026-12-17 13:46:03,310 INFO: Got response from pg1 http://pg1:8008/patroni: {"state": "stopped", "role": "demoted", "cluster_unlocked": true, "dcs_last_seen": 1797515161, "database_system_identifier": "7718021993371594794", "patroni": {"version": "4.1.3", "scope": "study-ha", "name": "pg1"}}
+pg2-1 | 2026-12-17 13:46:03,311 WARNING: Request failed to pg1: GET http://pg1:8008/patroni ('xlog')
+pg2-1 | 2026-12-17 13:46:03,349 INFO: promoted self to leader by acquiring session lock
+pg2-1 | server promoting
+pg2-1 | 2026-12-17 13:46:03.352 UTC [43] LOG:  received promote request
+pg2-1 | 2026-12-17 13:46:03.353 UTC [43] LOG:  redo done at 0/3032A28 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 1.59 s
+pg2-1 | 2026-12-17 13:46:03.357 UTC [43] LOG:  selected new timeline ID: 6
+pg2-1 | 2026-12-17 13:46:03.400 UTC [43] LOG:  archive recovery complete
+pg2-1 | 2026-12-17 13:46:03.410 UTC [41] LOG:  checkpoint starting: force
+pg2-1 | 2026-12-17 13:46:03.414 UTC [39] LOG:  database system is ready to accept connections
+pg2-1 | 2026-12-17 13:46:03.439 UTC [41] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.007 s, total=0.029 s; sync files=2, longest=0.004 s, average=0.004 s; distance=0 kB, estimate=0 kB
+pg2-1 | 2026-12-17 13:46:04,413 INFO: no action. I am (pg2), the leader with the lock
+pg2-1 | 2026-12-17 13:46:07,393 INFO: no action. I am (pg2), the leader with the lock
+pg2-1 | 2026-12-17 13:46:10,394 INFO: no action. I am (pg2), the leader with the lock
+pg2-1 | 2026-12-17 13:46:13,384 INFO: no action. I am (pg2), the leader with the lock
+pg2-1 | 2026-12-17 13:46:16,385 INFO: no action. I am (pg2), the leader with the lock
+pg2-1 | 2026-12-17 13:46:19,404 INFO: no action. I am (pg2), the leader with the lock
+pg2-1 | 2026-12-17 13:46:22,379 INFO: no action. I am (pg2), the leader with the lock
+pg2-1 | 2026-12-17 13:46:25,380 INFO: no action. I am (pg2), the leader with the lock
+pg2-1 | 2026-12-17 13:46:28,383 INFO: no action. I am (pg2), the leader with the lock
+pg2-1 | 2026-12-17 13:46:31,380 INFO: no action. I am (pg2), the leader with the lock
+pg2-1 | 2026-12-17 13:46:34,383 INFO: no action. I am (pg2), the leader with the lock
+pg2-1 | 2026-12-17 13:46:37,380 INFO: no action. I am (pg2), the leader with the lock
+pg2-1 | 2026-12-17 13:46:40,381 INFO: no action. I am (pg2), the leader with the lock
+pg2-1 | 2026-12-17 13:46:43,388 INFO: no action. I am (pg2), the leader with the lock
+pg2-1 | 2026-12-17 13:46:46,399 INFO: no action. I am (pg2), the leader with the lock
+pg2-1 | 2026-12-17 13:46:48.824 UTC [39] LOG:  received fast shutdown request
+pg2-1 | 2026-12-17 13:46:48.833 UTC [39] LOG:  aborting any active transactions
+pg2-1 | 2026-12-17 13:46:48.833 UTC [49] FATAL:  terminating connection due to administrator command
+pg2-1 | 2026-12-17 13:46:48.833 UTC [52] FATAL:  terminating connection due to administrator command
+pg2-1 | 2026-12-17 13:46:48.836 UTC [39] LOG:  background worker "logical replication launcher" (PID 57) exited with exit code 1
+pg2-1 | 2026-12-17 13:46:48.836 UTC [41] LOG:  shutting down
+pg2-1 | 2026-12-17 13:46:48.851 UTC [41] LOG:  checkpoint starting: shutdown immediate
+pg2-1 | 2026-12-17 13:46:48.886 UTC [41] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.001 s, sync=0.010 s, total=0.039 s; sync files=3, longest=0.004 s, average=0.004 s; distance=1 kB, estimate=1 kB
+pg2-1 | 2026-12-17 13:46:48.894 UTC [39] LOG:  database system is shut down
+pg2-1 | 2026-12-17 13:46:49,840 INFO: Closing connection to zoo:2181
+pg2-1 | 2026-12-17 13:46:49,841 INFO: Zookeeper session closed, state: CLOSED
+pg2-1 | 2026-12-17 13:46:49,843 INFO: Connecting to zoo(172.20.0.4):2181, use_ssl: False
+pg2-1 | 2026-12-17 13:46:49,852 INFO: Zookeeper connection established, state: CONNECTED
+pg2-1 | 2026-12-17 13:46:49,853 WARNING: Recreating the member ZNode due to ownership mismatch
+pg2-1 | 2026-12-17 13:47:00,051 INFO: Using default value thread_stack_size = 524288
+pg2-1 | 2026-12-17 13:47:00,075 INFO: Patroni global thread_pool_size = 5
+pg2-1 | 2026-12-17 13:47:00,104 INFO: Connecting to zoo(172.20.0.4):2181, use_ssl: False
+pg2-1 | 2026-12-17 13:47:00,118 INFO: Zookeeper connection established, state: CONNECTED
+pg2-1 | 2026-12-17 13:47:00,147 INFO: No PostgreSQL configuration items changed, nothing to reload.
+pg2-1 | 2026-12-17 13:47:00,152 INFO: REST API thread_pool_size = 5
+pg2-1 | 2026-12-17 13:47:00,177 WARNING: Postgresql is not running.
+pg2-1 | 2026-12-17 13:47:00,178 INFO: Lock owner: pg1; I am pg2
+pg2-1 | 2026-12-17 13:47:00,180 INFO: pg_controldata:
+pg2-1 |   pg_control version number: 1300
+pg2-1 |   Catalog version number: 202209061
+pg2-1 |   Database system identifier: 7718021993371594794
+pg2-1 |   Database cluster state: shut down
+pg2-1 |   pg_control last modified: Thu Dec 17 13:46:48 2026
+pg2-1 |   Latest checkpoint location: 0/3032F18
+pg2-1 |   Latest checkpoint's REDO location: 0/3032F18
+pg2-1 |   Latest checkpoint's REDO WAL file: 000000060000000000000003
+pg2-1 |   Latest checkpoint's TimeLineID: 6
+pg2-1 |   Latest checkpoint's PrevTimeLineID: 6
+pg2-1 |   Latest checkpoint's full_page_writes: on
+pg2-1 |   Latest checkpoint's NextXID: 0:731
+pg2-1 |   Latest checkpoint's NextOID: 24576
+pg2-1 |   Latest checkpoint's NextMultiXactId: 1
+pg2-1 |   Latest checkpoint's NextMultiOffset: 0
+pg2-1 |   Latest checkpoint's oldestXID: 717
+pg2-1 |   Latest checkpoint's oldestXID's DB: 1
+pg2-1 |   Latest checkpoint's oldestActiveXID: 0
+pg2-1 |   Latest checkpoint's oldestMultiXid: 1
+pg2-1 |   Latest checkpoint's oldestMulti's DB: 1
+pg2-1 |   Latest checkpoint's oldestCommitTsXid: 0
+pg2-1 |   Latest checkpoint's newestCommitTsXid: 0
+pg2-1 |   Time of latest checkpoint: Thu Dec 17 13:46:48 2026
+pg2-1 |   Fake LSN counter for unlogged rels: 0/3E8
+pg2-1 |   Minimum recovery ending location: 0/0
+pg2-1 |   Min recovery ending loc's timeline: 0
+pg2-1 |   Backup start location: 0/0
+pg2-1 |   Backup end location: 0/0
+pg2-1 |   End-of-backup record required: no
+pg2-1 |   wal_level setting: replica
+pg2-1 |   wal_log_hints setting: on
+pg2-1 |   max_connections setting: 100
+pg2-1 |   max_worker_processes setting: 8
+pg2-1 |   max_wal_senders setting: 10
+pg2-1 |   max_prepared_xacts setting: 0
+pg2-1 |   max_locks_per_xact setting: 64
+pg2-1 |   track_commit_timestamp setting: off
+pg2-1 |   Maximum data alignment: 8
+pg2-1 |   Database block size: 8192
+pg2-1 |   Blocks per segment of large relation: 131072
+pg2-1 |   WAL block size: 8192
+pg2-1 |   Bytes per WAL segment: 16777216
+pg2-1 |   Maximum length of identifiers: 64
+pg2-1 |   Maximum columns in an index: 32
+pg2-1 |   Maximum size of a TOAST chunk: 1996
+pg2-1 |   Size of a large-object chunk: 2048
+pg2-1 |   Date/time type storage: 64-bit integers
+pg2-1 |   Float8 argument passing: by value
+pg2-1 |   Data page checksum version: 1
+pg2-1 |   Mock authentication nonce: 690f15a33777564f6bdfd6af7a0a17b410d7a935c1293bdf6d7a7eba17cc938a
+pg2-1 | 
+pg2-1 | 2026-12-17 13:47:00,206 INFO: Lock owner: pg1; I am pg2
+pg2-1 | 2026-12-17 13:47:00,210 INFO: Local timeline=6 lsn=0/3032F18
+pg2-1 | 2026-12-17 13:47:00,233 INFO: primary_timeline=7
+pg2-1 | 2026-12-17 13:47:00,238 INFO: primary: history=3	0/3030730	no recovery target specified
+pg2-1 | 4	0/3032948	no recovery target specified
+pg2-1 | 5	0/3032A60	no recovery target specified
+pg2-1 | 6	0/3032F90	no recovery target specified
+pg2-1 | 2026-12-17 13:47:00,238 INFO: Lock owner: pg1; I am pg2
+pg2-1 | 2026-12-17 13:47:00,239 WARNING: Recreating the member ZNode due to ownership mismatch
+pg2-1 | 2026-12-17 13:47:00,260 INFO: starting as a secondary
+pg2-1 | 2026-12-17 13:47:00,651 INFO: postmaster pid=46
+pg2-1 | localhost:5432 - no response
+pg2-1 | 2026-12-17 13:47:00.673 UTC [46] LOG:  starting PostgreSQL 15.17 (Debian 15.17-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+pg2-1 | 2026-12-17 13:47:00.673 UTC [46] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+pg2-1 | 2026-12-17 13:47:00.682 UTC [46] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+pg2-1 | 2026-12-17 13:47:00.692 UTC [50] LOG:  database system was shut down at 2026-12-17 13:46:48 UTC
+pg2-1 | 2026-12-17 13:47:00.695 UTC [50] LOG:  entering standby mode
+pg2-1 | 2026-12-17 13:47:00.701 UTC [50] LOG:  consistent recovery state reached at 0/3032F90
+pg2-1 | 2026-12-17 13:47:00.701 UTC [50] LOG:  invalid record length at 0/3032F90: wanted 24, got 0
+pg2-1 | 2026-12-17 13:47:00.701 UTC [46] LOG:  database system is ready to accept read-only connections
+pg2-1 | 2026-12-17 13:47:00.721 UTC [51] LOG:  fetching timeline history file for timeline 7 from primary server
+pg2-1 | 2026-12-17 13:47:00.733 UTC [51] LOG:  started streaming WAL from primary at 0/3000000 on timeline 6
+pg2-1 | 2026-12-17 13:47:00.734 UTC [51] LOG:  replication terminated by primary server
+pg2-1 | 2026-12-17 13:47:00.734 UTC [51] DETAIL:  End of WAL reached on timeline 6 at 0/3032F90.
+pg2-1 | 2026-12-17 13:47:00.734 UTC [50] LOG:  new target timeline is 7
+pg2-1 | 2026-12-17 13:47:00.735 UTC [51] LOG:  restarted WAL streaming at 0/3000000 on timeline 7
+pg2-1 | 2026-12-17 13:47:00.771 UTC [50] LOG:  redo starts at 0/3032F90
+pg2-1 | 2026-12-17 13:47:00,888 INFO: establishing a new patroni heartbeat connection to postgres
+pg2-1 | 2026-12-17 13:47:00,904 INFO: establishing a new patroni restapi connection to postgres
+pg2-1 | localhost:5432 - accepting connections
+pg2-1 | localhost:5432 - accepting connections
+pg2-1 | 2026-12-17 13:47:01,741 INFO: no action. I am (pg2), a secondary, and following a leader (pg1)
+pg2-1 | 2026-12-17 13:47:04,720 INFO: no action. I am (pg2), a secondary, and following a leader (pg1)

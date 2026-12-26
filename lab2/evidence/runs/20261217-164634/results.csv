@@ -1,0 +1,4 @@
+mode,primary_before,stopped,primary_after,promotion_seconds,control_write_seconds,rewind,status
+graceful,pg2,pg2,pg1,2.245000022999193,5.837976168999376,False,PASS
+abrupt,pg1,pg1,pg2,21.546161582999957,23.12135192400001,True,PASS
+replica,pg2,pg1,pg2,None,2.6834153740001057,False,PASS

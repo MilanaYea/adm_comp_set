@@ -1,0 +1,121 @@
+haproxy-1 | Connect from 127.0.0.1:32850 to 127.0.0.1:7000 (stats/HTTP)
+haproxy-1 | 172.20.0.5:36198 [17/Dec/2026:13:47:49.271] postgres postgres/pg2 1/0/31 667 -- 2/2/1/0/0 0/0
+haproxy-1 | Connect from 127.0.0.1:32856 to 127.0.0.1:7000 (stats/HTTP)
+haproxy-1 | Connect from 127.0.0.1:32872 to 127.0.0.1:7000 (stats/HTTP)
+haproxy-1 | 172.20.0.5:36202 [17/Dec/2026:13:47:55.420] postgres postgres/pg2 1/0/33 667 -- 2/2/1/0/0 0/0
+haproxy-1 | 172.20.0.5:36218 [17/Dec/2026:13:47:55.908] postgres postgres/pg2 1/0/18 885 -- 2/2/1/0/0 0/0
+haproxy-1 | Connect from 127.0.0.1:32884 to 127.0.0.1:7000 (stats/HTTP)
+haproxy-1 | Connect from 172.20.0.1:51504 to 172.20.0.3:7000 (stats/HTTP)
+haproxy-1 | Connect from 127.0.0.1:40088 to 127.0.0.1:7000 (stats/HTTP)
+haproxy-1 | 172.20.0.5:44026 [17/Dec/2026:13:48:02.871] postgres postgres/pg2 1/0/28 667 -- 2/2/1/0/0 0/0
+haproxy-1 | Connect from 127.0.0.1:40092 to 127.0.0.1:7000 (stats/HTTP)
+pg1-1 | 2026-12-17 13:47:49,178 INFO: no action. I am (pg1), a secondary, and following a leader (pg2)
+pg1-1 | 2026-12-17 13:47:52,181 INFO: no action. I am (pg1), a secondary, and following a leader (pg2)
+pg1-1 | 2026-12-17 13:47:53.397 UTC [69] LOG:  received fast shutdown request
+pg1-1 | 2026-12-17 13:47:53.406 UTC [69] LOG:  aborting any active transactions
+pg1-1 | 2026-12-17 13:47:53.407 UTC [74] FATAL:  terminating walreceiver process due to administrator command
+pg1-1 | 2026-12-17 13:47:53.407 UTC [75] FATAL:  terminating connection due to administrator command
+pg1-1 | 2026-12-17 13:47:53.407 UTC [76] FATAL:  terminating connection due to administrator command
+pg1-1 | 2026-12-17 13:47:53.412 UTC [71] LOG:  shutting down
+pg1-1 | 2026-12-17 13:47:53.412 UTC [71] LOG:  restartpoint starting: shutdown immediate
+pg1-1 | 2026-12-17 13:47:53.451 UTC [71] LOG:  restartpoint complete: wrote 4 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.004 s, sync=0.010 s, total=0.040 s; sync files=3, longest=0.004 s, average=0.004 s; distance=1 kB, estimate=1 kB
+pg1-1 | 2026-12-17 13:47:53.451 UTC [71] LOG:  recovery restart point at 0/30337B0
+pg1-1 | 2026-12-17 13:47:53.451 UTC [71] DETAIL:  Last completed transaction was at log time 2026-12-17 13:47:49.290972+00.
+pg1-1 | 2026-12-17 13:47:53.457 UTC [69] LOG:  database system is shut down
+pg1-1 | 2026-12-17 13:48:01,395 INFO: Using default value thread_stack_size = 524288
+pg1-1 | 2026-12-17 13:48:01,418 INFO: Patroni global thread_pool_size = 5
+pg1-1 | 2026-12-17 13:48:01,449 INFO: Connecting to zoo(172.20.0.4):2181, use_ssl: False
+pg1-1 | 2026-12-17 13:48:01,463 INFO: Zookeeper connection established, state: CONNECTED
+pg1-1 | 2026-12-17 13:48:01,493 INFO: No PostgreSQL configuration items changed, nothing to reload.
+pg1-1 | 2026-12-17 13:48:01,497 INFO: REST API thread_pool_size = 5
+pg1-1 | 2026-12-17 13:48:01,522 WARNING: Postgresql is not running.
+pg1-1 | 2026-12-17 13:48:01,522 INFO: Lock owner: pg2; I am pg1
+pg1-1 | 2026-12-17 13:48:01,524 INFO: pg_controldata:
+pg1-1 |   pg_control version number: 1300
+pg1-1 |   Catalog version number: 202209061
+pg1-1 |   Database system identifier: 7718021993371594794
+pg1-1 |   Database cluster state: shut down in recovery
+pg1-1 |   pg_control last modified: Thu Dec 17 13:47:53 2026
+pg1-1 |   Latest checkpoint location: 0/3033820
+pg1-1 |   Latest checkpoint's REDO location: 0/30337B0
+pg1-1 |   Latest checkpoint's REDO WAL file: 000000080000000000000003
+pg1-1 |   Latest checkpoint's TimeLineID: 8
+pg1-1 |   Latest checkpoint's PrevTimeLineID: 8
+pg1-1 |   Latest checkpoint's full_page_writes: on
+pg1-1 |   Latest checkpoint's NextXID: 0:734
+pg1-1 |   Latest checkpoint's NextOID: 24576
+pg1-1 |   Latest checkpoint's NextMultiXactId: 1
+pg1-1 |   Latest checkpoint's NextMultiOffset: 0
+pg1-1 |   Latest checkpoint's oldestXID: 717
+pg1-1 |   Latest checkpoint's oldestXID's DB: 1
+pg1-1 |   Latest checkpoint's oldestActiveXID: 734
+pg1-1 |   Latest checkpoint's oldestMultiXid: 1
+pg1-1 |   Latest checkpoint's oldestMulti's DB: 1
+pg1-1 |   Latest checkpoint's oldestCommitTsXid: 0
+pg1-1 |   Latest checkpoint's newestCommitTsXid: 0
+pg1-1 |   Time of latest checkpoint: Thu Dec 17 13:47:31 2026
+pg1-1 |   Fake LSN counter for unlogged rels: 0/3E8
+pg1-1 |   Minimum recovery ending location: 0/3034160
+pg1-1 |   Min recovery ending loc's timeline: 8
+pg1-1 |   Backup start location: 0/0
+pg1-1 |   Backup end location: 0/0
+pg1-1 |   End-of-backup record required: no
+pg1-1 |   wal_level setting: replica
+pg1-1 |   wal_log_hints setting: on
+pg1-1 |   max_connections setting: 100
+pg1-1 |   max_worker_processes setting: 8
+pg1-1 |   max_wal_senders setting: 10
+pg1-1 |   max_prepared_xacts setting: 0
+pg1-1 |   max_locks_per_xact setting: 64
+pg1-1 |   track_commit_timestamp setting: off
+pg1-1 |   Maximum data alignment: 8
+pg1-1 |   Database block size: 8192
+pg1-1 |   Blocks per segment of large relation: 131072
+pg1-1 |   WAL block size: 8192
+pg1-1 |   Bytes per WAL segment: 16777216
+pg1-1 |   Maximum length of identifiers: 64
+pg1-1 |   Maximum columns in an index: 32
+pg1-1 |   Maximum size of a TOAST chunk: 1996
+pg1-1 |   Size of a large-object chunk: 2048
+pg1-1 |   Date/time type storage: 64-bit integers
+pg1-1 |   Float8 argument passing: by value
+pg1-1 |   Data page checksum version: 1
+pg1-1 |   Mock authentication nonce: 690f15a33777564f6bdfd6af7a0a17b410d7a935c1293bdf6d7a7eba17cc938a
+pg1-1 | 
+pg1-1 | 2026-12-17 13:48:01,540 INFO: Lock owner: pg2; I am pg1
+pg1-1 | 2026-12-17 13:48:01,542 INFO: Local timeline=8 lsn=0/3034160
+pg1-1 | 2026-12-17 13:48:01,570 INFO: primary_timeline=8
+pg1-1 | 2026-12-17 13:48:01,570 INFO: Lock owner: pg2; I am pg1
+pg1-1 | 2026-12-17 13:48:01,571 WARNING: Recreating the member ZNode due to ownership mismatch
+pg1-1 | 2026-12-17 13:48:01,591 INFO: starting as a secondary
+pg1-1 | 2026-12-17 13:48:01,986 INFO: postmaster pid=45
+pg1-1 | localhost:5432 - no response
+pg1-1 | 2026-12-17 13:48:02.007 UTC [45] LOG:  starting PostgreSQL 15.17 (Debian 15.17-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit
+pg1-1 | 2026-12-17 13:48:02.007 UTC [45] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+pg1-1 | 2026-12-17 13:48:02.015 UTC [45] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+pg1-1 | 2026-12-17 13:48:02.023 UTC [49] LOG:  database system was shut down in recovery at 2026-12-17 13:47:53 UTC
+pg1-1 | 2026-12-17 13:48:02.026 UTC [49] LOG:  entering standby mode
+pg1-1 | 2026-12-17 13:48:02.031 UTC [49] LOG:  redo starts at 0/30337B0
+pg1-1 | 2026-12-17 13:48:02.032 UTC [49] LOG:  consistent recovery state reached at 0/3034160
+pg1-1 | 2026-12-17 13:48:02.032 UTC [49] LOG:  record with incorrect prev-link 100/706901FF at 0/3034160
+pg1-1 | 2026-12-17 13:48:02.032 UTC [45] LOG:  database system is ready to accept read-only connections
+pg1-1 | 2026-12-17 13:48:02.054 UTC [50] LOG:  started streaming WAL from primary at 0/3000000 on timeline 8
+pg1-1 | 2026-12-17 13:48:02,432 INFO: establishing a new patroni heartbeat connection to postgres
+pg1-1 | 2026-12-17 13:48:02,447 INFO: establishing a new patroni restapi connection to postgres
+pg1-1 | localhost:5432 - accepting connections
+pg1-1 | localhost:5432 - accepting connections
+pg1-1 | 2026-12-17 13:48:03,076 INFO: no action. I am (pg1), a secondary, and following a leader (pg2)
+pg1-1 | 2026-12-17 13:48:06,061 INFO: no action. I am (pg1), a secondary, and following a leader (pg2)
+zoo-1 | 2026-12-17 13:47:48,149 [myid:] - INFO  [NIOWorkerThread-13:o.a.z.s.NIOServerCnxn@532] - Processing srvr command from /127.0.0.1:47058
+zoo-1 | 2026-12-17 13:47:51,737 [myid:] - INFO  [NIOWorkerThread-6:o.a.z.s.NIOServerCnxn@532] - Processing srvr command from /127.0.0.1:56690
+zoo-1 | 2026-12-17 13:47:54,418 [myid:] - INFO  [NIOWorkerThread-26:o.a.z.s.NIOServerCnxn@342] - Unable to read additional data from client, it probably closed the socket: address = /172.20.0.2:36506, session = 0x100006bf5150005
+zoo-1 | 2026-12-17 13:47:55,263 [myid:] - INFO  [NIOWorkerThread-32:o.a.z.s.NIOServerCnxn@532] - Processing srvr command from /127.0.0.1:56696
+zoo-1 | 2026-12-17 13:47:58,687 [myid:] - INFO  [NIOWorkerThread-30:o.a.z.s.NIOServerCnxn@532] - Processing srvr command from /127.0.0.1:56348
+zoo-1 | 2026-12-17 13:48:02,219 [myid:] - INFO  [NIOWorkerThread-19:o.a.z.s.NIOServerCnxn@532] - Processing srvr command from /127.0.0.1:56354
+zoo-1 | 2026-12-17 13:48:05,726 [myid:] - INFO  [NIOWorkerThread-1:o.a.z.s.NIOServerCnxn@532] - Processing srvr command from /127.0.0.1:56356
+pg2-1 | 2026-12-17 13:47:50,666 INFO: no action. I am (pg2), the leader with the lock
+pg2-1 | 2026-12-17 13:47:53,647 INFO: no action. I am (pg2), the leader with the lock
+pg2-1 | 2026-12-17 13:47:56,663 INFO: no action. I am (pg2), the leader with the lock
+pg2-1 | 2026-12-17 13:47:59,646 INFO: no action. I am (pg2), the leader with the lock
+pg2-1 | 2026-12-17 13:48:02,663 INFO: no action. I am (pg2), the leader with the lock
+pg2-1 | 2026-12-17 13:48:05,685 INFO: no action. I am (pg2), the leader with the lock

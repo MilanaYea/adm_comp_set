@@ -1,0 +1,263 @@
+PASS healthy initial roles (1.045s)
+pg2 → 127.0.0.1
+SQL> CREATE TABLE IF NOT EXISTS public.ha_lab(marker text PRIMARY KEY, phase text NOT NULL, created_at timestamptz NOT NULL DEFAULT clock_timestamp())
+NOTICE:  relation "ha_lab" already exists, skipping
+CREATE TABLE
+
+ERROR:  cannot execute INSERT in a read-only transaction
+
+PASS roles before graceful (1.074s)
+pg2 → haproxy
+SQL> INSERT INTO public.ha_lab(marker,phase) VALUES ('graceful_7b450715b45846ee95812b81cde23199_before','before graceful') ON CONFLICT DO NOTHING; SELECT count(*) FROM public.ha_lab WHERE marker='graceful_7b450715b45846ee95812b81cde23199_before';
+INSERT 0 1
+1
+
+pg2 → 127.0.0.1
+SQL> SELECT pg_current_wal_lsn()
+0/3032F18
+
+pg1 → 127.0.0.1
+SQL> SELECT pg_last_wal_replay_lsn() >= '0/3032F18'::pg_lsn
+t
+
+PASS full WAL replay before graceful (0.330s)
+$ docker compose stop pg2
+ Container admcompnet-pgha-465265-pg2-1 Stopping 
+ Container admcompnet-pgha-465265-pg2-1 Stopped 
+
+pg1 → 127.0.0.1
+SQL> SELECT pg_is_in_recovery()
+f
+
+PASS survivor writable (0.306s)
+pg1 → haproxy
+SQL> INSERT INTO public.ha_lab(marker,phase) VALUES ('graceful_7b450715b45846ee95812b81cde23199_absent','during graceful') ON CONFLICT DO NOTHING; SELECT count(*) FROM public.ha_lab WHERE marker='graceful_7b450715b45846ee95812b81cde23199_absent';
+INSERT 0 1
+1
+
+PASS proxy INSERT absent (3.593s)
+pg1 → haproxy
+SQL> SELECT marker,phase FROM public.ha_lab WHERE marker IN ('graceful_7b450715b45846ee95812b81cde23199_before','graceful_7b450715b45846ee95812b81cde23199_absent'); SELECT pg_is_in_recovery()
+graceful_7b450715b45846ee95812b81cde23199_before|before graceful
+graceful_7b450715b45846ee95812b81cde23199_absent|during graceful
+f
+
+ Container admcompnet-pgha-465265-zoo-1 Waiting 
+ Container admcompnet-pgha-465265-zoo-1 Healthy 
+ Container admcompnet-pgha-465265-pg2-1 Starting 
+ Container admcompnet-pgha-465265-pg2-1 Started 
+
+pg2 → 127.0.0.1
+SQL> SELECT pg_is_in_recovery() AND EXISTS(SELECT 1 FROM public.ha_lab WHERE marker='graceful_7b450715b45846ee95812b81cde23199_absent')
+t
+
+PASS returned replica has missing marker (1.603s)
+pg1 → haproxy
+SQL> INSERT INTO public.ha_lab(marker,phase) VALUES ('graceful_7b450715b45846ee95812b81cde23199_after','after graceful') ON CONFLICT DO NOTHING; SELECT count(*) FROM public.ha_lab WHERE marker='graceful_7b450715b45846ee95812b81cde23199_after';
+INSERT 0 1
+1
+
+pg2 → 127.0.0.1
+SQL> SELECT count(*) FROM public.ha_lab WHERE marker='graceful_7b450715b45846ee95812b81cde23199_after'
+1
+
+PASS subsequent replication (0.292s)
+PASS roles before abrupt (1.094s)
+pg1 → haproxy
+SQL> INSERT INTO public.ha_lab(marker,phase) VALUES ('abrupt_523f7c99be164757ac872d3cb4dc2051_before','before abrupt') ON CONFLICT DO NOTHING; SELECT count(*) FROM public.ha_lab WHERE marker='abrupt_523f7c99be164757ac872d3cb4dc2051_before';
+INSERT 0 1
+1
+
+pg1 → 127.0.0.1
+SQL> SELECT pg_current_wal_lsn()
+0/3033780
+
+pg2 → 127.0.0.1
+SQL> SELECT pg_last_wal_replay_lsn() >= '0/3033780'::pg_lsn
+t
+
+PASS full WAL replay before abrupt (0.303s)
+$ docker compose stop -t 0 pg1
+ Container admcompnet-pgha-465265-pg1-1 Stopping 
+ Container admcompnet-pgha-465265-pg1-1 Stopped 
+
+pg2 → 127.0.0.1
+SQL> SELECT pg_is_in_recovery()
+t
+
+pg2 → 127.0.0.1
+SQL> SELECT pg_is_in_recovery()
+t
+
+pg2 → 127.0.0.1
+SQL> SELECT pg_is_in_recovery()
+t
+
+pg2 → 127.0.0.1
+SQL> SELECT pg_is_in_recovery()
+t
+
+pg2 → 127.0.0.1
+SQL> SELECT pg_is_in_recovery()
+t
+
+pg2 → 127.0.0.1
+SQL> SELECT pg_is_in_recovery()
+t
+
+pg2 → 127.0.0.1
+SQL> SELECT pg_is_in_recovery()
+t
+
+pg2 → 127.0.0.1
+SQL> SELECT pg_is_in_recovery()
+t
+
+pg2 → 127.0.0.1
+SQL> SELECT pg_is_in_recovery()
+t
+
+pg2 → 127.0.0.1
+SQL> SELECT pg_is_in_recovery()
+t
+
+pg2 → 127.0.0.1
+SQL> SELECT pg_is_in_recovery()
+t
+
+pg2 → 127.0.0.1
+SQL> SELECT pg_is_in_recovery()
+t
+
+pg2 → 127.0.0.1
+SQL> SELECT pg_is_in_recovery()
+t
+
+pg2 → 127.0.0.1
+SQL> SELECT pg_is_in_recovery()
+t
+
+pg2 → 127.0.0.1
+SQL> SELECT pg_is_in_recovery()
+t
+
+pg2 → 127.0.0.1
+SQL> SELECT pg_is_in_recovery()
+t
+
+pg2 → 127.0.0.1
+SQL> SELECT pg_is_in_recovery()
+f
+
+PASS survivor writable (20.961s)
+pg2 → haproxy
+SQL> INSERT INTO public.ha_lab(marker,phase) VALUES ('abrupt_523f7c99be164757ac872d3cb4dc2051_absent','during abrupt') ON CONFLICT DO NOTHING; SELECT count(*) FROM public.ha_lab WHERE marker='abrupt_523f7c99be164757ac872d3cb4dc2051_absent';
+INSERT 0 1
+1
+
+PASS proxy INSERT absent (1.575s)
+pg2 → haproxy
+SQL> SELECT marker,phase FROM public.ha_lab WHERE marker IN ('abrupt_523f7c99be164757ac872d3cb4dc2051_before','abrupt_523f7c99be164757ac872d3cb4dc2051_absent'); SELECT pg_is_in_recovery()
+abrupt_523f7c99be164757ac872d3cb4dc2051_before|before abrupt
+abrupt_523f7c99be164757ac872d3cb4dc2051_absent|during abrupt
+f
+
+ Container admcompnet-pgha-465265-zoo-1 Waiting 
+ Container admcompnet-pgha-465265-zoo-1 Healthy 
+ Container admcompnet-pgha-465265-pg1-1 Starting 
+ Container admcompnet-pgha-465265-pg1-1 Started 
+
+pg1 → 127.0.0.1
+SQL> SELECT pg_is_in_recovery() AND EXISTS(SELECT 1 FROM public.ha_lab WHERE marker='abrupt_523f7c99be164757ac872d3cb4dc2051_absent')
+t
+
+PASS returned replica has missing marker (4.129s)
+pg2 → haproxy
+SQL> INSERT INTO public.ha_lab(marker,phase) VALUES ('abrupt_523f7c99be164757ac872d3cb4dc2051_after','after abrupt') ON CONFLICT DO NOTHING; SELECT count(*) FROM public.ha_lab WHERE marker='abrupt_523f7c99be164757ac872d3cb4dc2051_after';
+INSERT 0 1
+1
+
+pg1 → 127.0.0.1
+SQL> SELECT count(*) FROM public.ha_lab WHERE marker='abrupt_523f7c99be164757ac872d3cb4dc2051_after'
+1
+
+PASS subsequent replication (0.303s)
+PASS roles before replica (1.051s)
+pg2 → haproxy
+SQL> INSERT INTO public.ha_lab(marker,phase) VALUES ('replica_dd847b3c106e40ac8db20820438d5cb3_before','before replica') ON CONFLICT DO NOTHING; SELECT count(*) FROM public.ha_lab WHERE marker='replica_dd847b3c106e40ac8db20820438d5cb3_before';
+INSERT 0 1
+1
+
+pg2 → 127.0.0.1
+SQL> SELECT pg_current_wal_lsn()
+0/3034160
+
+pg1 → 127.0.0.1
+SQL> SELECT pg_last_wal_replay_lsn() >= '0/3034160'::pg_lsn
+t
+
+PASS full WAL replay before replica (0.272s)
+$ docker compose stop pg1
+ Container admcompnet-pgha-465265-pg1-1 Stopping 
+ Container admcompnet-pgha-465265-pg1-1 Stopped 
+
+pg2 → 127.0.0.1
+SQL> SELECT pg_is_in_recovery()
+f
+
+PASS survivor writable (0.287s)
+pg2 → haproxy
+SQL> INSERT INTO public.ha_lab(marker,phase) VALUES ('replica_dd847b3c106e40ac8db20820438d5cb3_absent','during replica') ON CONFLICT DO NOTHING; SELECT count(*) FROM public.ha_lab WHERE marker='replica_dd847b3c106e40ac8db20820438d5cb3_absent';
+INSERT 0 1
+1
+
+PASS proxy INSERT absent (0.291s)
+pg2 → haproxy
+SQL> SELECT marker,phase FROM public.ha_lab WHERE marker IN ('replica_dd847b3c106e40ac8db20820438d5cb3_before','replica_dd847b3c106e40ac8db20820438d5cb3_absent'); SELECT pg_is_in_recovery()
+replica_dd847b3c106e40ac8db20820438d5cb3_before|before replica
+replica_dd847b3c106e40ac8db20820438d5cb3_absent|during replica
+f
+
+ Container admcompnet-pgha-465265-zoo-1 Waiting 
+ Container admcompnet-pgha-465265-zoo-1 Healthy 
+ Container admcompnet-pgha-465265-pg1-1 Starting 
+ Container admcompnet-pgha-465265-pg1-1 Started 
+
+pg1 → 127.0.0.1
+SQL> SELECT pg_is_in_recovery() AND EXISTS(SELECT 1 FROM public.ha_lab WHERE marker='replica_dd847b3c106e40ac8db20820438d5cb3_absent')
+t
+
+PASS returned replica has missing marker (1.567s)
+pg2 → haproxy
+SQL> INSERT INTO public.ha_lab(marker,phase) VALUES ('replica_dd847b3c106e40ac8db20820438d5cb3_after','after replica') ON CONFLICT DO NOTHING; SELECT count(*) FROM public.ha_lab WHERE marker='replica_dd847b3c106e40ac8db20820438d5cb3_after';
+INSERT 0 1
+1
+
+pg1 → 127.0.0.1
+SQL> SELECT count(*) FROM public.ha_lab WHERE marker='replica_dd847b3c106e40ac8db20820438d5cb3_after'
+1
+
+PASS subsequent replication (0.313s)
+
+$ final
+NAME                               IMAGE                                                                                             COMMAND                  SERVICE   CREATED      STATUS                        PORTS
+admcompnet-pgha-465265-haproxy-1   haproxy:3.0.11-bookworm@sha256:8a05e9e1489e78eaa33daf4eb9123a8edba019522bbf862dd6b7852c6a0742a5   "docker-entrypoint.s…"   haproxy   6 days ago   Up 2 minutes (healthy)        127.0.0.1:15432->5432/tcp, 127.0.0.1:17000->7000/tcp
+admcompnet-pgha-465265-pg1-1       study-pgha:pg15-patroni4.1.3                                                                      "lab-entrypoint /etc…"   pg1       6 days ago   Up 6 seconds (healthy)        127.0.0.1:15433->5432/tcp, 127.0.0.1:18008->8008/tcp
+admcompnet-pgha-465265-pg2-1       study-pgha:pg15-patroni4.1.3                                                                      "lab-entrypoint /etc…"   pg2       6 days ago   Up About a minute (healthy)   127.0.0.1:15434->5432/tcp, 127.0.0.1:18009->8008/tcp
+admcompnet-pgha-465265-zoo-1       zookeeper:3.9.3-jre-17@sha256:9980cafbff742c15b339811ae829faa61c69154606ec504223560da9d31acd43    "/docker-entrypoint.…"   zoo       6 days ago   Up 2 minutes (healthy)        2181/tcp, 2888/tcp, 3888/tcp, 8080/tcp
+
+pg1: role=replica state=running timeline=8
+pg2: role=primary state=running timeline=8
++ Cluster: study-ha (7718021993371594794) -+-------------+-----+------------+-----+
+| Member | Host | Role    | State     | TL | Receive LSN | Lag | Replay LSN | Lag |
++--------+------+---------+-----------+----+-------------+-----+------------+-----+
+| pg1    | pg1  | Replica | streaming |  8 |   0/3034418 |   0 |  0/3034418 |   0 |
+| pg2    | pg2  | Leader  | running   |  8 |             |     |            |     |
++--------+------+---------+-----------+----+-------------+-----+------------+-----+
+
+pg2 → 127.0.0.1
+SQL> SELECT application_name,state,sync_state,replay_lsn FROM pg_stat_replication
+pg1|streaming|async|0/3034418
+
+pg1|streaming|async|0/3034418
+ALL THREE EXPERIMENTS PASS

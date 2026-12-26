@@ -1,0 +1,47 @@
+[
+  {
+    "mode": "graceful",
+    "primary_before": "pg2",
+    "stopped": "pg2",
+    "primary_after": "pg1",
+    "promotion_seconds": 2.245000022999193,
+    "write_seconds": 5.837976168999376,
+    "rewind": false,
+    "markers": [
+      "graceful_7b450715b45846ee95812b81cde23199_before",
+      "graceful_7b450715b45846ee95812b81cde23199_absent",
+      "graceful_7b450715b45846ee95812b81cde23199_after"
+    ],
+    "status": "PASS"
+  },
+  {
+    "mode": "abrupt",
+    "primary_before": "pg1",
+    "stopped": "pg1",
+    "primary_after": "pg2",
+    "promotion_seconds": 21.546161582999957,
+    "write_seconds": 23.12135192400001,
+    "rewind": true,
+    "markers": [
+      "abrupt_523f7c99be164757ac872d3cb4dc2051_before",
+      "abrupt_523f7c99be164757ac872d3cb4dc2051_absent",
+      "abrupt_523f7c99be164757ac872d3cb4dc2051_after"
+    ],
+    "status": "PASS"
+  },
+  {
+    "mode": "replica",
+    "primary_before": "pg2",
+    "stopped": "pg1",
+    "primary_after": "pg2",
+    "promotion_seconds": null,
+    "write_seconds": 2.6834153740001057,
+    "rewind": false,
+    "markers": [
+      "replica_dd847b3c106e40ac8db20820438d5cb3_before",
+      "replica_dd847b3c106e40ac8db20820438d5cb3_absent",
+      "replica_dd847b3c106e40ac8db20820438d5cb3_after"
+    ],
+    "status": "PASS"
+  }
+]
