@@ -1,0 +1,60 @@
+scope: study-ha
+namespace: /service/
+name: pg2
+restapi:
+  listen: 0.0.0.0:8008
+  connect_address: pg2:8008
+zookeeper:
+  hosts: [zoo:2181]
+bootstrap:
+  dcs:
+    ttl: 20
+    loop_wait: 3
+    retry_timeout: 3
+    primary_start_timeout: 0
+    maximum_lag_on_failover: 1048576
+    check_timeline: true
+    synchronous_mode: false
+    postgresql:
+      use_pg_rewind: true
+      use_slots: true
+      parameters:
+        wal_level: replica
+        hot_standby: 'on'
+        wal_keep_size: 256MB
+        max_wal_senders: 10
+        max_replication_slots: 10
+        max_slot_wal_keep_size: 1GB
+        wal_log_hints: 'on'
+        full_page_writes: 'on'
+        password_encryption: scram-sha-256
+  initdb:
+    - encoding: UTF8
+    - data-checksums
+    - auth-local: trust
+    - auth-host: scram-sha-256
+  pg_hba:
+    - local all all trust
+    - host replication replicator 0.0.0.0/0 scram-sha-256
+    - host all all 0.0.0.0/0 scram-sha-256
+postgresql:
+  listen: 0.0.0.0:5432
+  connect_address: pg2:5432
+  data_dir: /var/lib/postgresql/data/pgdata
+  bin_dir: /usr/lib/postgresql/15/bin
+  pgpass: /tmp/pgpass
+  authentication:
+    replication:
+      username: replicator
+    superuser:
+      username: postgres
+  remove_data_directory_on_rewind_failure: true
+  remove_data_directory_on_diverged_timelines: true
+  parameters:
+    unix_socket_directories: /var/run/postgresql
+watchdog:
+  mode: 'off'
+tags:
+  nofailover: false
+  noloadbalance: false
+  nosync: false
