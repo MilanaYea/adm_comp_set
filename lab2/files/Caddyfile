@@ -1,0 +1,5 @@
+:8080 {
+	root * /srv/ansible-caddy
+	header X-Lab-Deployment "ansible-caddy"
+	file_server
+}
