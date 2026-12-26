@@ -1,0 +1,82 @@
+---
+- name: Install, configure and verify the Caddy site
+  hosts: lab
+  gather_facts: false
+  tasks:
+    - name: Install Caddy from the Debian repository
+      ansible.builtin.apt:
+        name: caddy
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+        policy_rc_d: 101
+
+    - name: Create a directory for the website
+      ansible.builtin.file:
+        path: /srv/ansible-caddy
+        state: directory
+        mode: "0755"
+
+    - name: Publish the custom index page
+      ansible.builtin.copy:
+        src: files/index.html
+        dest: /srv/ansible-caddy/index.html
+        mode: "0644"
+
+    - name: Validate and deploy the Caddyfile
+      ansible.builtin.copy:
+        src: files/Caddyfile
+        dest: /etc/caddy/Caddyfile
+        mode: "0644"
+        validate: /usr/bin/caddy validate --config %s --adapter caddyfile
+      notify: Reload Caddy
+
+    - name: Check whether Caddy is already running
+      ansible.builtin.uri:
+        url: http://127.0.0.1:8080/
+        use_proxy: false
+        timeout: 2
+        status_code: 200
+      register: caddy_probe
+      failed_when: false
+
+    - name: Start Caddy inside the lab container
+      ansible.builtin.command:
+        argv:
+          - /usr/bin/caddy
+          - start
+          - --config
+          - /etc/caddy/Caddyfile
+          - --adapter
+          - caddyfile
+      when: caddy_probe.status | int < 0
+
+    - name: Apply configuration changes before checking HTTP
+      ansible.builtin.meta: flush_handlers
+
+    - name: Request the homepage
+      ansible.builtin.uri:
+        url: http://127.0.0.1:8080/
+        use_proxy: false
+        status_code: 200
+        return_content: true
+      register: site_response
+
+    - name: Verify the custom page and response header
+      ansible.builtin.assert:
+        that:
+          - "'Ansible + Caddy' in site_response.content"
+          - site_response.x_lab_deployment | default('') == 'ansible-caddy'
+        success_msg: "HTTP {{ site_response.status }}, custom page, X-Lab-Deployment: {{ site_response.x_lab_deployment }}"
+
+  handlers:
+    - name: Reload Caddy
+      ansible.builtin.command:
+        argv:
+          - /usr/bin/caddy
+          - reload
+          - --config
+          - /etc/caddy/Caddyfile
+          - --adapter
+          - caddyfile
+      when: caddy_probe.status | int >= 100

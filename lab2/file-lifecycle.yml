@@ -1,0 +1,89 @@
+---
+- name: Manage and verify a local file
+  hosts: lab
+  gather_facts: false
+  vars:
+    initial_text: "Initial text"
+    updated_text: "Updated text"
+
+  tasks:
+    - name: Create a temporary directory for this run
+      ansible.builtin.tempfile:
+        state: directory
+        prefix: ansible-caddy-
+      register: lab_tmp
+
+    - name: Run the file lifecycle
+      vars:
+        exercise_file: "{{ lab_tmp.path }}/example.txt"
+      block:
+        - name: Create the empty file
+          ansible.builtin.file:
+            path: "{{ exercise_file }}"
+            state: touch
+            mode: "0644"
+
+        - name: Check that the file exists and is empty
+          ansible.builtin.stat:
+            path: "{{ exercise_file }}"
+          register: empty_file
+
+        - name: Verify the initial file state
+          ansible.builtin.assert:
+            that:
+              - empty_file.stat.isreg
+              - empty_file.stat.size == 0
+            success_msg: example.txt exists and is empty
+
+        - name: Write the initial text
+          ansible.builtin.copy:
+            dest: "{{ exercise_file }}"
+            content: "{{ initial_text }}\n"
+            mode: "0644"
+
+        - name: Read the initial text
+          ansible.builtin.slurp:
+            src: "{{ exercise_file }}"
+          register: initial_file
+
+        - name: Verify the initial text
+          ansible.builtin.assert:
+            that: (initial_file.content | b64decode | trim) == initial_text
+            success_msg: 'example.txt contains "{{ initial_file.content | b64decode | trim }}"'
+
+        - name: Replace the text before deleting the file
+          ansible.builtin.copy:
+            dest: "{{ exercise_file }}"
+            content: "{{ updated_text }}\n"
+            mode: "0644"
+
+        - name: Read the updated text
+          ansible.builtin.slurp:
+            src: "{{ exercise_file }}"
+          register: updated_file
+
+        - name: Verify the updated text
+          ansible.builtin.assert:
+            that: (updated_file.content | b64decode | trim) == updated_text
+            success_msg: 'example.txt contains "{{ updated_file.content | b64decode | trim }}"'
+
+        - name: Delete the exercise file
+          ansible.builtin.file:
+            path: "{{ exercise_file }}"
+            state: absent
+
+        - name: Check the path after deletion
+          ansible.builtin.stat:
+            path: "{{ exercise_file }}"
+          register: deleted_file
+
+        - name: Verify that the file is absent
+          ansible.builtin.assert:
+            that: not deleted_file.stat.exists
+            success_msg: example.txt has been deleted
+
+      always:
+        - name: Remove the temporary directory
+          ansible.builtin.file:
+            path: "{{ lab_tmp.path }}"
+            state: absent
